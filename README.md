@@ -41,9 +41,7 @@ It includes authentication, image uploads, dynamic maps, category filtering, and
 | **Backend** | Node.js, Express.js |
 | **Database** | MongoDB (Mongoose ODM) |
 | **Authentication** | Express-Session |
-| **Cloud Storage** |
-| **Map Services** |
-| **Hosting (Optional)** | Render / Railway / Vercel |
+| **Hosting (Optional)** | Render|
 
 ---
 
