@@ -1,4 +1,5 @@
-# 🏡 Wanderlust — Airbnb Clone (Avana Your Home)
+# 🏡 Avana — Your Gateway to Extraordinary Stays  
+### A travel booking website to explore, host, and experience unique destinations.
 
 Wanderlust is a full-stack web application inspired by Airbnb that allows users to explore, create, and book vacation listings around the world.  
 It includes authentication, image uploads, dynamic maps, category filtering, and CRUD functionality for listings and reviews.
