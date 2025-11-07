@@ -1,7 +1,7 @@
 # 🏡 Avana — Your Gateway to Extraordinary Stays  
 ### A travel booking website to explore, host, and experience unique destinations.
 
-Wanderlust is a full-stack web application inspired by Airbnb that allows users to explore, create, and book vacation listings around the world.  
+Avana is a full-stack web application  that allows users to explore, create, and book vacation listings around the world.  
 It includes authentication, image uploads, dynamic maps, category filtering, and CRUD functionality for listings and reviews.
 
 ---
@@ -9,9 +9,22 @@ It includes authentication, image uploads, dynamic maps, category filtering, and
 ## 🚀 Features
 
 ### 🧭 Explore
-- Browse listings across categories like **Beachfront**, **Cabins**, **Rooms**, **Mountains**, and more.
-- Search listings by location or keyword.
-- View each property with detailed description, image, and pricing.
+- 🏝️ Avana Categories
+
+Trending — Popular stays loved by travelers right now.
+Rooms — Comfortable rooms and apartments for short stays.
+Beachfront — Stays with beautiful ocean or beach views.
+Cabins — Cozy wooden cabins surrounded by nature.
+Mountains — Stays with scenic mountain views and hiking access.
+Views — Properties offering breathtaking natural or city views.
+Farms — Experience rural life with peaceful farm stays.
+Camping — Outdoor adventures with tents, RVs, or glamping sites.
+Castles — Stay in historic castles or palace-like properties.
+Arctic — Cold climate getaways with snow and ice adventures.
+Desert — Desert retreats and dune-side luxury stays.
+Lakefront — Beautiful stays located near lakes or rivers.
+Search listings by location or keyword.
+View each property with detailed description, image, and pricing.
 
 ### 🏠 Manage Listings
 - Create, update, and delete your own listings.
