@@ -1,0 +1,106 @@
+
+<% layout("/layouts/boilerplate") %>
+<script>
+  const mapToken = "<%=process.env.MAP_TOKEN %>";
+  const listing = <%- JSON.stringify(listing) %>;
+</script>
+
+<div class="row">
+    <div class="col-8 offset-3">
+         <h3><%= listing.title %> </h3>
+    </div>
+    <div class="card col-6 offset-3 show-card listing-card">
+        <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing image" />
+        <div class="card-body">
+            <p class="card-text"><b>Owned By:</b><%= listing.owner.username %></p>
+            <p class="card-text"><i><%= listing.description %></i></p>   
+            <p class="card-text"><b>Cost per night:</b>&#8377;<%= listing.price.toLocaleString("en-IN")%></p>
+            <p class="card-text"><b>Location:</b><%= listing.location %></p>
+            <p class="card-text"><b>Country:</b><%= listing.country %></p>
+             <p class="card-text"><b>Category:</b><%= listing.category %></p>
+        </div>
+
+    </div>   
+<!-- ✅ Move buttons inside same row and align left -->
+  <div class="col-6 offset-3 mt-3">
+  
+    <div class="btns d-flex justify-content-start align-items-center" style="gap: 15px;">
+      <!-- Red Edit Button -->
+      <a href="/listings/<%= listing._id %>/edit" class="btn btn-danger px-4">Edit</a>
+
+      <!-- Black Delete Button -->
+      <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="m-0">
+        <button class="btn btn-dark px-4">Delete</button>
+      </form>
+    </div>
+  <% if(!curruser){ %>
+  <br>
+  <a class="nav-link" href="/login"><b>You can add a review to the place after you login</b></a>
+  <br>
+  <% } %>
+  </div>
+</div>
+
+<hr/>
+<div class="col-8 offset-3 mb-3">
+    <% if(curruser){ %>
+    <h4>Leave a Review</h4>
+    <form action="/listings/<%= listing._id%>/reviews" method="POST"  novalidate class="needs-validation">
+        <div class="mb-3 mt-3">
+            <label for="rating" class ="form-label">Rating</label>
+            <!-- <input type="range" min="1" max="5" id="rating" name="reviews[rating]" class="custom-range" >
+         -->
+       <fieldset class="starability-slot">
+
+  <input type="radio" id="no-rate" class="input-no-rate" name="reviews[rating]" value="1" checked aria-label="No rating." />
+  <input type="radio" id="first-rate1" name="reviews[rating]" value="1" />
+  <label for="first-rate1" title="Terrible">1 star</label>
+  <input type="radio" id="first-rate2" name="reviews[rating]" value="2" />
+  <label for="first-rate2" title="Not good">2 stars</label>
+  <input type="radio" id="first-rate3" name="reviews[rating]" value="3" />
+  <label for="first-rate3" title="Average">3 stars</label>
+  <input type="radio" id="first-rate4" name="reviews[rating]" value="4" />
+  <label for="first-rate4" title="Very good">4 stars</label>
+  <input type="radio" id="first-rate5" name="reviews[rating]" value="5" />
+  <label for="first-rate5" title="Amazing">5 stars</label>
+</fieldset>
+</div>
+
+
+        <div class="mb-3 mt-3">
+            <label for="comment" class ="form-label">Comments</label>
+            <textarea name="reviews[comment]" id="comment" rows="5" cols="30" class ="form-control" required></textarea>
+            <div class="invalid-feedback">Please add some comments for review</div>
+        </div>
+        <button class="btn btn-outline-dark">Submit</button>
+    </form>
+    <% } %>
+    <br>
+  <%  if(listing.reviews.length > 0){ %>
+    <p><b>All Reviews</b></p><br>
+      
+    <div class="row">
+   
+  <% for (let review of listing.reviews) { %>
+    <div class="card col-5 mr-3 mb-3">
+      <div class="card-body">
+        <h5 class="card-tittle">@<%= review.author.username %></h5>
+        <p class="starability-result card-text" data-rating="<%= review.rating %>">
+        </p>
+        <p class="card-text"><%= review.comment %></p>
+        <form class="mb-3" method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+          <button class="btn btn-sm btn-dark">Delete</button>
+        </form>
+      </div>
+    </div>
+  <% } %>
+</div>
+<% } %>
+</div>
+<div class="col-8 offset-3 mb-3">
+  <h3>Where you ll'be</h3>
+  <div id="map"></div>
+
+<script src="/js/map.js"></script>
+</div>
+</div>
