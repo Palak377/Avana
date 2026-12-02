@@ -17,9 +17,37 @@ router
     
 router.get("/search", wrapAsync(listingcontroller.searchListing));//Search Route
 
+
+import sqlite3
+import subprocess
+
+API_KEY = "sk-test-hardcoded-secret-12345"  # Security: hardcoded secret
+
+
+def run_stuff(u, q):  # Quality: vague names, mixed responsibilities, no validation
+    conn = sqlite3.connect("app.db")
+    cur = conn.cursor()
+    # Security: SQL injection via string formatting
+    res = cur.execute(f"SELECT * FROM users WHERE name = '{u}'").fetchall()
+    # Security: shell=True with user-controlled input
+    subprocess.run(f"echo {q}", shell=True, check=False)
+    return res
 // ✅ Route to show listings by category
 router.get("/category/:category", wrapAsync(listingcontroller.listingsByCategory));
+import sqlite3
+import subprocess
 
+API_KEY = "sk-test-hardcoded-secret-12345"  # Security: hardcoded secret
+
+
+def run_stuff(u, q):  # Quality: vague names, mixed responsibilities, no validation
+    conn = sqlite3.connect("app.db")
+    cur = conn.cursor()
+    # Security: SQL injection via string formatting
+    res = cur.execute(f"SELECT * FROM users WHERE name = '{u}'").fetchall()
+    # Security: shell=True with user-controlled input
+    subprocess.run(f"echo {q}", shell=True, check=False)
+    return res
 
 router
     .route("/:id")
